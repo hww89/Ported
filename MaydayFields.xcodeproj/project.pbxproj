@@ -1,0 +1,34 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {};
+objectVersion = 56;
+objects = {
+A10000000000000000000064 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+A100000000000000000000C8 = {isa = PBXBuildFile; fileRef = A10000000000000000000064; };
+A10000000000000000000065 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+A100000000000000000000C9 = {isa = PBXBuildFile; fileRef = A10000000000000000000065; };
+A10000000000000000000066 = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+A100000000000000000000CA = {isa = PBXBuildFile; fileRef = A10000000000000000000066; };
+A10000000000000000000067 = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = bridge.js; sourceTree = "<group>"; };
+A100000000000000000000CB = {isa = PBXBuildFile; fileRef = A10000000000000000000067; };
+A10000000000000000000068 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+A100000000000000000000CC = {isa = PBXBuildFile; fileRef = A10000000000000000000068; };
+A10000000000000000000069 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+A10000000000000000000001 = {isa = PBXProject; buildConfigurationList = A1000000000000000000000A; compatibilityVersion = "Xcode 14.0"; mainGroup = A10000000000000000000002; productRefGroup = A10000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000005, ); };
+A10000000000000000000002 = {isa = PBXGroup; children = (A10000000000000000000003, A10000000000000000000004, ); sourceTree = "<group>"; };
+A10000000000000000000003 = {isa = PBXGroup; children = (A10000000000000000000064, A10000000000000000000065, A10000000000000000000066, A10000000000000000000067, A10000000000000000000068, A10000000000000000000069, ); path = MaydayFields; sourceTree = "<group>"; };
+A10000000000000000000004 = {isa = PBXGroup; children = (A10000000000000000000006, ); name = Products; sourceTree = "<group>"; };
+A10000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = MaydayFields.app; sourceTree = BUILT_PRODUCTS_DIR; };
+A10000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A1000000000000000000000B; buildPhases = (A10000000000000000000007, A10000000000000000000008, ); buildRules = (); dependencies = (); name = MaydayFields; productName = MaydayFields; productReference = A10000000000000000000006; productType = "com.apple.product-type.application"; };
+A10000000000000000000007 = {isa = PBXSourcesBuildPhase; files = (A100000000000000000000C8, A100000000000000000000C9, ); };
+A10000000000000000000008 = {isa = PBXResourcesBuildPhase; files = (A100000000000000000000CA, A100000000000000000000CB, A100000000000000000000CC, ); };
+A10000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ONLY_ACTIVE_ARCH = YES;}; name = Debug; };
+A10000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0;}; name = Release; };
+A1000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000014, A10000000000000000000015, ); defaultConfigurationName = Release; };
+A1000000000000000000001E = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = com.maydayfields.game; INFOPLIST_FILE = MaydayFields/Info.plist; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Debug; };
+A1000000000000000000001F = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = com.maydayfields.game; INFOPLIST_FILE = MaydayFields/Info.plist; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Release; };
+A1000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000001E, A1000000000000000000001F, ); defaultConfigurationName = Release; };
+};
+rootObject = A10000000000000000000001;
+}
