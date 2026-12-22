@@ -1,28 +1,63 @@
+
 name: Build IPA
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
+concurrency:
+  group: voxelport-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   ipa:
     runs-on: macos-15
+    timeout-minutes: 90
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Get the game (pinned version)
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get game source
         run: |
-          git init upstream && cd upstream
-          git fetch --depth 1 https://github.com/nowaythisworks/Voxel-Engine 2ca177f2f0f99def329b4c5c21dd2188b2b4b92c
-          git checkout FETCH_HEAD
-      - run: brew install xcodegen ffmpeg
-      - run: python3 prepare.py upstream
-      - name: Build unsigned app
+          set -euo pipefail
+          git init upstream
+          git -C upstream fetch --depth 1 https://github.com/nowaythisworks/Voxel-Engine 2ca177f2f0f99def329b4c5c21dd2188b2b4b92c
+          git -C upstream checkout --detach FETCH_HEAD
+          test -d upstream/src
+
+      - name: Install tools
+        run: brew install xcodegen ffmpeg
+
+      - name: Prepare game
+        run: python3 prepare.py upstream
+
+      - name: Build IPA
         run: |
-          cd ios && xcodegen generate
+          set -euo pipefail
+          cd ios
+          xcodegen generate
           xcodebuild -project VoxelPort.xcodeproj -scheme VoxelPort -configuration Release \
             -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/VoxelPort.app Payload/
+          test -d build/Build/Products/Release-iphoneos/VoxelPort.app
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/VoxelPort.app Payload/
           zip -qry ../VoxelPort.ipa Payload
-      - uses: actions/upload-artifact@v4
+          test -s ../VoxelPort.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
         with:
           name: VoxelPort-ipa
           path: VoxelPort.ipa
+          if-no-files-found: error
+          retention-days: 14
