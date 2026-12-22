@@ -1,0 +1,26 @@
+name: VoxelPort
+options:
+  bundleIdPrefix: com.example
+targets:
+  VoxelPort:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.4"
+    sources:
+      - App
+      - path: www
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Voxel Port
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.voxelport
+        TARGETED_DEVICE_FAMILY: "1,2"

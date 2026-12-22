@@ -1,0 +1,28 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the game (pinned version)
+        run: |
+          git init upstream && cd upstream
+          git fetch --depth 1 https://github.com/nowaythisworks/Voxel-Engine 2ca177f2f0f99def329b4c5c21dd2188b2b4b92c
+          git checkout FETCH_HEAD
+      - run: brew install xcodegen ffmpeg
+      - run: python3 prepare.py upstream
+      - name: Build unsigned app
+        run: |
+          cd ios && xcodegen generate
+          xcodebuild -project VoxelPort.xcodeproj -scheme VoxelPort -configuration Release \
+            -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/VoxelPort.app Payload/
+          zip -qry ../VoxelPort.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoxelPort-ipa
+          path: VoxelPort.ipa
